@@ -1,0 +1,217 @@
+:root {
+    /* Palette Colori Artigianale */
+    --bg-body: #fdfbf7;       /* Crema molto chiaro */
+    --text-main: #4a4a4a;     /* Grigio scuro morbido */
+    --text-light: #6c757d;    /* Grigio per dettagli */
+    --accent: #d4a373;        /* Sabbia/Oro scuro */
+    --accent-hover: #b08d55;  /* Versione più scura per hover */
+    --brand-color: #8d6e63;   /* Marrone caldo per il brand */
+    --white: #ffffff;
+    
+    /* Ombre morbide */
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-family: 'Lato', sans-serif;
+    line-height: 1.7;
+}
+
+/* Tipografia */
+h1, h2, h3, h4, h5, .navbar-brand {
+    font-family: 'Playfair Display', serif;
+    color: var(--text-main);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--brand-color) !important;
+}
+
+/* Navbar Personalizzata */
+.navbar {
+    background-color: rgba(253, 251, 247, 0.95) !important; /* Sfondo semi-trasparente */
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding: 1rem 0;
+}
+
+.nav-link {
+    font-size: 1.1rem;
+    color: var(--text-main) !important;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--accent) !important;
+}
+
+/* Pulsanti Custom - Pillola e Colori Caldi */
+.btn {
+    border-radius: 50px; /* Arrotondati */
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.btn-primary, .btn-dark {
+    background-color: var(--brand-color);
+    border-color: var(--brand-color);
+    color: white;
+}
+
+.btn-primary:hover, .btn-dark:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-outline-dark {
+    border-color: var(--brand-color);
+    color: var(--brand-color);
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--brand-color);
+    color: white;
+}
+
+/* Card Prodotto - Eleganti e Pulite */
+.product-card {
+    background: var(--white);
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.product-card img {
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05); /* Zoom leggero immagine */
+}
+
+/* Badge Carrello */
+.badge {
+    background-color: var(--accent) !important;
+    font-weight: 400;
+}
+
+/* Sidebar Laterale (Drawer) */
+#cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px; /* Nascosto a destra */
+    width: 350px;
+    height: 100vh;
+    background: var(--white);
+    z-index: 1050;
+    transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+    box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+}
+
+#cart-sidebar.active {
+    right: 0;
+}
+
+/* Hero Section */
+.hero-section {
+    height: 70vh;
+    position: relative;
+    margin-bottom: 3rem;
+}
+
+.bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(hero.png); /* Scuro leggero per leggere il testo */
+    z-index: 1;
+}
+
+.hero-section .container {
+    z-index: 2;
+}
+
+/* Admin Panel specifico */
+.list-group-item {
+    border: none;
+    margin-bottom: 10px;
+    background: white;
+    box-shadow: var(--shadow-sm);
+    border-radius: 8px !important;
+}
+
+/* Footer */
+footer {
+    background-color: #2c2c2c !important; /* Grigio quasi nero */
+    color: #dedede;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.text-accent {
+    color: var(--accent);
+}
+/* --- FOOTER STYLES --- */
+.hover-accent:hover {
+    color: var(--accent) !important;
+    padding-left: 5px; /* Piccolo movimento */
+    transition: all 0.3s ease;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-icon:hover {
+    background-color: var(--accent);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* --- COOKIE BANNER --- */
+.cookie-banner {
+    position: fixed;
+    bottom: -100%; /* Nascosto sotto lo schermo */
+    left: 0;
+    width: 100%;
+    background-color: #fdfbf7; /* Crema come il sito */
+    border-top: 1px solid #ddd;
+    padding: 1.5rem 0;
+    z-index: 9999;
+    transition: bottom 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.cookie-banner.show {
+    bottom: 0;
+}

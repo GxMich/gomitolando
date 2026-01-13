@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Gomitolando</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Stili specifici per Admin */
+        body { background-color: #f4f1ea; } /* Un po' più scuro del sito per contrasto */
+        
+        .admin-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: none;
+            overflow: hidden;
+        }
+
+        .img-preview-box {
+            width: 100%;
+            height: 200px;
+            background-color: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            color: #adb5bd;
+        }
+        
+        .img-preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Overlay di Login */
+        #login-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-body);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-overlay">
+        <div class="text-center p-5 bg-white shadow-lg rounded-4">
+            <h2 class="font-playfair mb-4">Area Riservata</h2>
+            <div class="mb-3">
+                <input type="password" id="admin-pass" class="form-control text-center" placeholder="Inserisci Password">
+            </div>
+            <button onclick="checkLogin()" class="btn btn-dark w-100">Accedi</button>
+            <p id="login-error" class="text-danger mt-2 small d-none">Password errata</p>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-light bg-white shadow-sm mb-4">
+        <div class="container-fluid px-4">
+            <span class="navbar-brand font-playfair fs-4">Gomitolando <small class="text-muted fs-6">| Pannello di Controllo</small></span>
+            <a href="index.html" class="btn btn-outline-dark btn-sm"><i class="fas fa-home me-2"></i>Torna al Sito</a>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-4">
+        <div class="row">
+            
+            <div class="col-lg-4 mb-4">
+                <div class="admin-card p-4 sticky-top" style="top: 20px; z-index: 1;">
+                    <h4 class="font-playfair mb-3" id="form-title">Nuova Creazione</h4>
+                    
+                    <form id="product-form">
+                        <input type="hidden" id="p-id"> <div class="img-preview-box" id="preview-container">
+                            <span>Anteprima Immagine</span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label small text-uppercase fw-bold text-muted">URL Immagine</label>
+                            <input type="text" id="p-img" class="form-control" placeholder="https://..." required oninput="updatePreview()">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small text-uppercase fw-bold text-muted">Nome Prodotto</label>
+                            <input type="text" id="p-name" class="form-control" placeholder="Es. Sciarpa Lana Merinos" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label class="form-label small text-uppercase fw-bold text-muted">Categoria</label>
+                                <select id="p-cat" class="form-select">
+                                    <option value="Maglioni">Maglioni</option>
+                                    <option value="Accessori">Accessori</option>
+                                    <option value="Bambino">Bambino</option>
+                                    <option value="Decor">Casa</option>
+                                </select>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label class="form-label small text-uppercase fw-bold text-muted">Codice/Rif</label>
+                                <input type="text" id="p-price" class="form-control" placeholder="Es. A-001">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small text-uppercase fw-bold text-muted">Descrizione</label>
+                            <textarea id="p-desc" class="form-control" rows="4" placeholder="Dettagli sui materiali, taglie..." required></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" id="btn-save" class="btn btn-primary">Salva Prodotto</button>
+                            <button type="button" id="btn-cancel" class="btn btn-outline-secondary d-none" onclick="resetForm()">Annulla Modifica</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="font-playfair m-0">Inventario</h4>
+                    <span class="badge bg-secondary" id="total-count">0 prodotti</span>
+                </div>
+
+                <div id="loading-spinner" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p class="mt-2 text-muted">Sincronizzazione con Google Sheets...</p>
+                </div>
+
+                <div class="admin-card">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4">Prodotto</th>
+                                    <th>Categoria</th>
+                                    <th>Rif.</th>
+                                    <th class="text-end pe-4">Azioni</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-list-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script> <script>
+        // 1. GESTIONE LOGIN
+        function checkLogin() {
+            const pass = document.getElementById('admin-pass').value;
+            // Password semplice (non sicurissima ma ok per questo uso)
+            // Cambia "gomitolo24" con la password che vuoi tu
+            if(pass === "gomitolo24") { 
+                document.getElementById('login-overlay').classList.add('d-none'); // Nasconde overlay
+                sessionStorage.setItem('admin_auth', 'true');
+                loadAdminData(); // Carica i dati solo dopo login
+            } else {
+                document.getElementById('login-error').classList.remove('d-none');
+            }
+        }
+
+        // Controllo se già loggato in questa sessione
+        if(sessionStorage.getItem('admin_auth') === 'true') {
+            document.getElementById('login-overlay').classList.add('d-none');
+            loadAdminData();
+        }
+
+        // 2. CARICAMENTO DATI
+        async function loadAdminData() {
+            document.getElementById('loading-spinner').classList.remove('d-none');
+            // Chiama la funzione di script.js per fetchare i dati
+            await loadProducts(); 
+            renderAdminTable(allProducts);
+            document.getElementById('loading-spinner').classList.add('d-none');
+            document.getElementById('total-count').innerText = allProducts.length + " prodotti";
+        }
+
+        function renderAdminTable(products) {
+            const tbody = document.getElementById('admin-list-body');
+            tbody.innerHTML = '';
+            
+            products.forEach(p => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="ps-4">
+                            <div class="d-flex align-items-center">
+                                <img src="${p.image}" class="rounded shadow-sm me-3" style="width: 50px; height: 50px; object-fit: cover;">
+                                <div>
+                                    <div class="fw-bold text-dark">${p.name}</div>
+                                    <div class="small text-muted text-truncate" style="max-width: 200px;">${p.description.substring(0,50)}...</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge bg-light text-dark border">${p.category}</span></td>
+                        <td>${p.id}</td>
+                        <td class="text-end pe-4">
+                            <button class="btn btn-sm btn-outline-primary me-1" onclick='editMode(${JSON.stringify(p)})'>
+                                <i class="fas fa-pen"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteProd('${p.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // 3. ANTEPRIMA IMMAGINE
+        function updatePreview() {
+            const url = document.getElementById('p-img').value;
+            const container = document.getElementById('preview-container');
+            if(url) {
+                container.innerHTML = `<img src="${url}" onerror="this.src='https://via.placeholder.com/150?text=Err'">`;
+            } else {
+                container.innerHTML = `<span>Anteprima Immagine</span>`;
+            }
+        }
+
+        // 4. MODALITÀ MODIFICA
+        function editMode(product) {
+            // Popola il form
+            document.getElementById('p-id').value = product.id;
+            document.getElementById('p-name').value = product.name;
+            document.getElementById('p-cat').value = product.category;
+            document.getElementById('p-price').value = product.price; // Qui usiamo price come Riferimento o Codice
+            document.getElementById('p-img').value = product.image;
+            document.getElementById('p-desc').value = product.description;
+            
+            updatePreview();
+
+            // Cambia UI
+            document.getElementById('form-title').innerText = "Modifica Prodotto";
+            document.getElementById('btn-save').innerText = "Aggiorna Modifiche";
+            document.getElementById('btn-save').classList.replace('btn-primary', 'btn-warning');
+            document.getElementById('btn-cancel').classList.remove('d-none');
+            
+            // Scrolla su
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            document.getElementById('product-form').reset();
+            document.getElementById('p-id').value = '';
+            document.getElementById('preview-container').innerHTML = `<span>Anteprima Immagine</span>`;
+            
+            document.getElementById('form-title').innerText = "Nuova Creazione";
+            document.getElementById('btn-save').innerText = "Salva Prodotto";
+            document.getElementById('btn-save').classList.replace('btn-warning', 'btn-primary');
+            document.getElementById('btn-cancel').classList.add('d-none');
+        }
+
+        // 5. GESTIONE SALVATAGGIO (ADD o EDIT)
+        document.getElementById('product-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = document.getElementById('btn-save');
+            const originalText = btn.innerText;
+            btn.disabled = true;
+            btn.innerText = "Elaborazione...";
+
+            const idField = document.getElementById('p-id').value;
+            
+            // Se c'è ID, è una MODIFICA (editProduct), altrimenti è un NUOVO (addProduct)
+            const operation = idField ? 'editProduct' : 'addProduct';
+
+            const productData = {
+                id: idField || null, // Se null, il server ne crea uno nuovo
+                name: document.getElementById('p-name').value,
+                category: document.getElementById('p-cat').value,
+                price: document.getElementById('p-price').value,
+                image: document.getElementById('p-img').value,
+                description: document.getElementById('p-desc').value
+            };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ op: operation, product: productData })
+                });
+                
+                const result = await response.json();
+                
+                if(result.status === 'success' || result.status === 'updated') {
+                    alert(idField ? "Prodotto aggiornato!" : "Prodotto creato!");
+                    resetForm();
+                    loadAdminData(); // Ricarica tabella
+                } else {
+                    alert("Errore: " + JSON.stringify(result));
+                }
+
+            } catch(err) {
+                alert("Errore di connessione: " + err);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = originalText;
+            }
+        });
+
+        // Eliminazione (richiama API)
+        async function deleteProd(id) {
+            if(!confirm("Sei sicuro di voler eliminare definitivamente questo prodotto?")) return;
+            
+            // Mostra caricamento...
+            const row = event.target.closest('tr');
+            row.style.opacity = '0.3';
+
+            await fetch(API_URL, {
+                method: 'POST',
+                body: JSON.stringify({ op: 'deleteProduct', id: id })
+            });
+            
+            loadAdminData();
+        }
+
+    </script>
+</body>
+</html>

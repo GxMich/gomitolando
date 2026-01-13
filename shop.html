@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetrina - Gomitolando</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand font-playfair" href="index.html">Gomitolando</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="shop.html" style="color: var(--accent) !important;">Vetrina</a></li>
+                    <li class="nav-item ms-3">
+                        <button id="cart-btn" class="btn btn-outline-dark position-relative">
+                            <i class="fas fa-heart"></i> La mia Selezione
+                            <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="py-5 text-center" style="background-color: #fdfbf7;">
+        <div class="container">
+            <h1 class="display-4 font-playfair mb-3">Le Nostre Creazioni</h1>
+            <p class="lead text-muted" style="max-width: 600px; margin: 0 auto;">
+                Sfoglia il catalogo completo. Ogni pezzo è unico, fatto a mano con materiali naturali e tanta passione.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <span class="text-muted small text-uppercase ls-1">Tutti i prodotti</span>
+                </div>
+
+            <div id="product-grid" class="row">
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-secondary" role="status"></div>
+                    <p class="mt-2 text-muted">Caricamento vetrina...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h3 class="font-playfair mb-3" style="color: var(--accent);">Gomitolando</h3>
+                    <p class="text-muted small">
+                        Creazioni artigianali uniche, fatte a mano con passione e materiali di qualità. 
+                        Ogni pezzo racconta una storia.
+                    </p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="font-playfair mb-3" style="color: var(--accent);">Esplora</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none hover-accent">Home</a></li>
+                        <li><a href="shop.html" class="text-white-50 text-decoration-none hover-accent">Vetrina</a></li>
+                        <li><a href="#" onclick="openCart()" class="text-white-50 text-decoration-none hover-accent">La tua Selezione</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="font-playfair mb-3" style="color: var(--accent);">Seguici</h5>
+                    <div class="d-flex gap-3 mb-3">
+                        <a href="https://instagram.com" target="_blank" class="social-icon"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="https://facebook.com" target="_blank" class="social-icon"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="https://pinterest.com" target="_blank" class="social-icon"><i class="fab fa-pinterest fa-lg"></i></a>
+                        <a href="https://wa.me/393330000000" target="_blank" class="social-icon"><i class="fab fa-whatsapp fa-lg"></i></a>
+                    </div>
+                    <p class="small text-muted">Hai domande? Scrivici su WhatsApp!</p>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                    <small class="text-white-50">&copy; 2026 Gomitolando. Tutti i diritti riservati.</small>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <ul class="list-inline m-0 small">
+                        <li class="list-inline-item"><a href="privacy.html" class="text-white-50 text-decoration-none hover-accent">Privacy Policy</a></li>
+                        <li class="list-inline-item text-white-50">|</li>
+                        <li class="list-inline-item"><a href="terms.html" class="text-white-50 text-decoration-none hover-accent">Termini di Servizio</a></li>
+                        <li class="list-inline-item text-white-50">|</li>
+                        <li class="list-inline-item"><a href="#" onclick="resetCookies()" class="text-white-50 text-decoration-none hover-accent">Gestisci Cookie</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cookie-banner" class="cookie-banner shadow-lg">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <div class="text-cookie mb-3 mb-md-0">
+                <p class="m-0 small">
+                    Questo sito utilizza cookie tecnici per funzionare (es. salvare la tua selezione). 
+                    Non usiamo cookie di profilazione pubblicitaria. 
+                    <a href="privacy.html" class="text-dark fw-bold">Leggi la Privacy Policy</a>.
+                </p>
+            </div>
+            <div class="buttons-cookie d-flex gap-2">
+                <button onclick="acceptCookies()" class="btn btn-dark btn-sm px-4">Accetta</button>
+                <button onclick="rejectCookies()" class="btn btn-outline-dark btn-sm px-3">Solo essenziali</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-sidebar" class="shadow-lg">
+        <div class="p-3 bg-light d-flex justify-content-between align-items-center border-bottom">
+            <h4 class="font-playfair m-0">La tua Selezione</h4>
+            <button id="close-cart" class="btn-close"></button>
+        </div>
+        
+        <div class="p-3" id="cart-items" style="height: calc(100% - 180px); overflow-y: auto;">
+            </div>
+
+        <div class="p-3 bg-light border-top position-absolute bottom-0 w-100">
+            <div class="mb-3">
+                <label for="c-name" class="form-label small text-uppercase fw-bold text-muted">Il tuo Nome</label>
+                <input type="text" class="form-control" id="c-name" placeholder="Come ti chiami?">
+            </div>
+            <button class="btn btn-success w-100 py-2" onclick="sendRequest()">
+                <i class="fab fa-whatsapp me-2"></i> Richiedi Info
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

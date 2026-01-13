@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dettaglio Prodotto - Gomitolando</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand font-playfair" href="index.html">Gomitolando</a>
+            <div class="d-flex">
+                 <button id="cart-btn" class="btn btn-outline-dark position-relative">
+                    <i class="fas fa-heart"></i> La mia Selezione
+                    <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <img id="p-image" src="" alt="Prodotto" class="img-fluid rounded shadow-sm w-100">
+            </div>
+           <div class="col-md-6">
+                <small class="text-uppercase text-muted ls-1">Fatto a mano</small>
+                <h1 id="p-name" class="font-playfair display-4 mt-2 mb-4"></h1>
+                
+                <div style="width: 50px; height: 3px; background-color: var(--accent); margin-bottom: 2rem;"></div>
+
+                <p id="p-desc" class="lead text-muted mb-5" style="font-weight: 300;"></p>
+                
+                <div class="d-grid gap-2">
+                    <button id="btn-add-main" class="btn btn-dark btn-lg">
+                        <i class="far fa-heart me-2"></i> Aggiungi alla Selezione
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-sidebar" class="shadow-lg">
+        <div class="p-3 bg-light d-flex justify-content-between align-items-center">
+            <h4 class="font-playfair m-0">Articoli di interesse</h4>
+            <button id="close-cart" class="btn-close"></button>
+        </div>
+        <div class="p-3" id="cart-items" style="height: 60%; overflow-y: auto;"></div>
+        <div class="p-3 bg-light border-top position-absolute bottom-0 w-100">
+            <div class="mb-3">
+                <label for="c-name" class="form-label">Il tuo Nome</label>
+                <input type="text" class="form-control" id="c-name" placeholder="Come ti chiami?">
+            </div>
+            <button class="btn btn-success w-100" onclick="sendRequest()">
+                <i class="fab fa-whatsapp"></i> Richiedi Info su WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
